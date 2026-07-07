@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawscout — Neighborhood Dog Walking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cloud: #F5F3EE;
+    --bark:  #2E2A25;
+    --trail: #4C6E4F;
+    --leash: #D98E3F;
+    --muted: #6B665F;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--cloud);
+    color:var(--bark);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+  a{ color:inherit; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 24px; }
+  h1,h2{ font-family:'Poppins', sans-serif; font-weight:600; letter-spacing:-0.01em; }
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,243,238,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(46,42,37,0.08);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+  .brand{ font-family:'Poppins', sans-serif; font-weight:700; font-size:1.2rem; display:flex; align-items:center; gap:8px; }
+  nav ul{ list-style:none; display:flex; gap:26px; font-size:0.9rem; }
+  nav a{ text-decoration:none; opacity:0.8; }
+  nav a:hover{ opacity:1; }
+
+  .nav-toggle{ display:none; background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--bark); }
+  @media (max-width:600px){
+    .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; background:var(--cloud); border-bottom:1px solid rgba(46,42,37,0.1); }
+    .nav-links.open{ display:flex; }
+    .nav-links li{ border-top:1px solid rgba(46,42,37,0.08); }
+    .nav-links a{ display:block; padding:14px 24px; }
+    .nav-toggle{ display:block; }
+  }
+
+  header.hero{ padding:80px 0 60px; text-align:center; }
+  .eyebrow{
+    font-family:'Poppins', sans-serif; font-size:0.78rem; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--trail); margin-bottom:16px;
+  }
+  .hero h1{ font-size:clamp(2rem, 5vw, 2.8rem); margin-bottom:16px; }
+  .hero h1 span{ color:var(--leash); }
+  .hero p{ color:var(--muted); max-width:44ch; margin:0 auto 28px; }
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:12px 24px; border-radius:24px;
+    text-decoration:none; font-size:0.92rem; font-weight:500;
+    transition:transform .15s ease;
+  }
+  .btn-primary{ background:var(--trail); color:#fff; }
+  .btn-ghost{ border:1px solid var(--bark); color:var(--bark); }
+  .btn:hover{ transform:translateY(-2px); }
+
+  .paw{ margin:36px auto 0; width:70px; opacity:0.9; }
+
+  section{ padding:60px 0; }
+  .section-head{ text-align:center; margin-bottom:36px; }
+  .section-head h2{ font-size:1.7rem; }
+  .section-head p{ color:var(--muted); margin-top:8px; }
+
+  .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:720px){ .services{ grid-template-columns:1fr; } }
+  .service-card{
+    background:#fff; border-radius:10px; padding:28px 24px;
+    border:1px solid rgba(46,42,37,0.08);
+    text-align:center;
+  }
+  .service-card .icon{ font-size:1.8rem; margin-bottom:12px; }
+  .service-card h3{ font-family:'Poppins', sans-serif; font-size:1.05rem; margin-bottom:8px; }
+  .service-card p{ font-size:0.9rem; color:var(--muted); }
+  .service-card .price{ margin-top:12px; font-weight:600; color:var(--trail); }
+
+  .testimonials{ background:#EFEAE1; }
+  .quote-box{
+    max-width:600px; margin:0 auto; text-align:center;
+    min-height:110px;
+  }
+  .quote-text{ font-size:1.15rem; font-style:italic; margin-bottom:14px; }
+  .quote-author{ font-family:'Poppins', sans-serif; font-weight:600; font-size:0.9rem; color:var(--trail); }
+  .dots{ display:flex; justify-content:center; gap:8px; margin-top:24px; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:rgba(46,42,37,0.2); border:none; cursor:pointer; padding:0; }
+  .dot.active{ background:var(--trail); }
+
+  .contact-card{
+    background:var(--bark); color:var(--cloud);
+    border-radius:12px; padding:44px 32px; text-align:center;
+  }
+  .contact-card h2{ color:var(--cloud); margin-bottom:10px; }
+  .contact-card p{ color:rgba(245,243,238,0.75); margin-bottom:26px; }
+  form.contact{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:480px; margin:0 auto;
+  }
+  form.contact input{
+    flex:1; min-width:180px; padding:12px 14px; border-radius:24px; border:1px solid rgba(245,243,238,0.3);
+    background:rgba(245,243,238,0.08); color:var(--cloud); font-size:0.92rem;
+  }
+  form.contact input::placeholder{ color:rgba(245,243,238,0.5); }
+  form.contact button{
+    padding:12px 24px; border-radius:24px; border:none; background:var(--leash); color:#fff;
+    font-weight:500; cursor:pointer;
+  }
+  .form-msg{ margin-top:14px; color:var(--leash); font-size:0.88rem; display:none; }
+
+  footer{
+    text-align:center; padding:26px 0; color:var(--muted); font-size:0.85rem;
+    border-top:1px solid rgba(46,42,37,0.08);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">🐾 Pawscout</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Neighborhood Dog Walking</div>
+    <h1>Happy walks for <span>happy dogs</span>.</h1>
+    <p>Reliable, GPS-tracked dog walking and drop-in visits, run by people who actually like dogs more than most humans.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Book a walk</a>
+      <a class="btn btn-ghost" href="#services">See pricing</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Services</h2>
+      <p>Simple pricing, no surprise fees.</p>
+    </div>
+    <div class="services">
+      <div class="service-card">
+        <div class="icon">🚶</div>
+        <h3>30-Min Walk</h3>
+        <p>A solo or group walk around the neighborhood, with a photo update after.</p>
+        <div class="price">$22</div>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏠</div>
+        <h3>Drop-In Visit</h3>
+        <p>Feeding, water refresh, and playtime at your place while you're out.</p>
+        <div class="price">$18</div>
+      </div>
+      <div class="service-card">
+        <div class="icon">🌙</div>
+        <h3>Overnight Stay</h3>
+        <p>Your dog stays with a trusted sitter overnight, in a home, not a kennel.</p>
+        <div class="price">$65</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What neighbors say</h2>
+    </div>
+    <div class="quote-box">
+      <p class="quote-text" id="quoteText">"Our walker sends a photo every single time — my dog is always mid-sprint and always thrilled."</p>
+      <p class="quote-author" id="quoteAuthor">— Amaka O.</p>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Book your first walk</h2>
+      <p>Tell us your dog's name and we'll text you back within the hour.</p>
+      <form class="contact" id="contactForm">
+        <input type="text" placeholder="Your name" required>
+        <input type="text" placeholder="Dog's name" required>
+        <input type="tel" placeholder="Phone number" required>
+        <button type="submit">Send</button>
+      </form>
+      <p class="form-msg" id="formMsg">Thanks! We'll text you shortly. 🐶</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Pawscout &mdash; Sample site, design &amp; build by Folarin
+</footer>
+
+<script>
+(function(){
+  // Mobile nav toggle
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+  // Testimonial rotator
+  var quotes = [
+    { text: '"Our walker sends a photo every single time — my dog is always mid-sprint and always thrilled."', author: '— Amaka O.' },
+    { text: '"Booking is so easy, and they actually show up on time. That alone puts them above the last two walkers we tried."', author: '— Daniel R.' },
+    { text: '"My senior dog needs a slow, gentle walk and they never rush her. Small thing, but it matters."', author: '— Priya S.' }
+  ];
+  var current = 0;
+  var quoteText = document.getElementById('quoteText');
+  var quoteAuthor = document.getElementById('quoteAuthor');
+  var dotsContainer = document.getElementById('dots');
+
+  quotes.forEach(function(_, i){
+    var dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+    dot.addEventListener('click', function(){ showQuote(i); });
+    dotsContainer.appendChild(dot);
+  });
+
+  function showQuote(index){
+    current = index;
+    quoteText.textContent = quotes[current].text;
+    quoteAuthor.textContent = quotes[current].author;
+    dotsContainer.querySelectorAll('.dot').forEach(function(d, i){
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  setInterval(function(){
+    showQuote((current + 1) % quotes.length);
+  }, 5000);
+
+  // Contact form
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.style.display = 'block';
+    form.reset();
+  });
+})();
+</script>
+
+</body>
+</html>
